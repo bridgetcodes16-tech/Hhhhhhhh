@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            /* box-sizing: border-box; */
+            cursor: pointer;
+        }
+        div{
+            margin: 30px 0px; 
+            display: flex;
+            /* align-items: center; */
+            width: 100%;
+            justify-content: space-between;
+        }
+        button{
+            padding: 20px 20px;
+            border-radius: 10px;
+            border: none;
+            background-color: blue;
+            color: white;
+            /* font-size: 650px; */
+            /* font-weight: 20px;    */
+            margin: 0px 10px;
+        }
+    
+        .texteff{
+            text-shadow: 0px -2px 5px red,
+                         0px -2px 5px pink, 
+                         0px -2px 5px brown, 
+                         0px -2px 5px darkred ;
+            animation: on 5s infinite;
+        }
+        .appleeff{
+            /* border-radius: 50px; */
+            text-shadow: 0px 0px 100px red,
+                         0px 0px 300px pink, 
+                         0px 0px 400px brown, 
+                         0px 0px 500px darkred ;
+            animation: on 5s  infinite;
+        }
+        @keyframes on {
+            0%{
+                filter:hue-rotate(0deg);
+            }
+            100%{
+                filter:hue-rotate(360deg);
+            }
+        }
+       
+        /* @keyframes in {
+            50%{
+                filter:hue-rotate(90deg);
+            }
+            50%{
+                filter:hue-rotate(90deg);
+            }
+        } */
+        .moon{
+            font-size: 20px;
+            color: grey;
+            opacity: 0;
+            position: absolute;
+            margin: -10px -45px;
+            /* right: 80%;
+            top: 10%; */
+        }
+        /* .moon2{
+            opacity: 0;
+        } */
+        /* aside{ */
+            /* position: relative; */
+        /* } */
+        h1{
+            font-size: 35px;
+            margin: 0px 20px;
+        }
+        .app{
+            font-size: 250px;
+            margin: 200px 0px;
+
+        }
+        /* @media (max-width:2000px){
+           .moon{
+            display: none;
+           }
+        } */
+        @media (max-width:600px) {
+            div{
+                width: 100%;
+                align-self: center;
+            }
+            h1{
+                font-size: 15px;
+                /* margin: 0px 10px; */
+            }
+            button{
+                display: none;
+            }
+            .moon{
+                opacity: 1;
+                color: grey;
+                /* left: 700%; */
+            }
+            aside{
+                /* display: none; */
+            }
+        }
+        @media (max-width:400px){
+            h1{
+                font-size: 13px;
+            }
+            /* button{
+                padding: 10px 10px;
+            } */
+            div{
+                align-items: center;
+            }
+        }
+        #moon2{
+            display: none;
+        }
+        /* .text{
+            text-shadow: yellow;
+        } */
+
+    </style>
+</head>
+<body>
+    
+ <div>
+    <h1 class="text">CLASSIC CSS GLOW DESIGN</h1>
+    <aside>
+      <button onclick="onfn()">ON</button>
+      <button onclick="offfn()">OFF</button>
+      <!-- <aside> -->
+        <b class="moon  fa-solid fa-moon" onclick="moonfn()"></b>
+        <b class="moon  fa-solid fa-sun" id="moon2" onclick="sunfn()"></b>
+    <!-- </aside> -->
+    </aside>
+ </div>
+
+<center><i class="app fa-brands fa-apple"></i></center>
+
+    <script>
+        var text = document.getElementsByTagName("h1")[0];
+        var text3 = document.getElementsByTagName("div")[0];
+        var text2 = document.getElementsByTagName("i")[0];
+        var butt = document.getElementsByTagName("button");
+        var body = document.getElementsByTagName("body")[0];
+        var icon = document.getElementsByTagName("b")[0];
+        var icon2 = document.getElementById("moon2")
+        function onfn(){
+            body.style.background = "black"
+            text.classList.add("texteff")
+            text2.classList.add("appleeff")
+            text2.style.color = "white"
+            text.style.color = "white"
+            // text3.style.background = "yellow"
+            text3.style.alignItems = "center"
+            for(i = 0; i < butt.length; i++){
+                butt[i].style.background = "white"
+                butt[i].style.color = "black"
+            }
+
+            // text.style.color = "white"
+            // text2.style.color = " white"
+            // butt.style.background = "white"
+            // butt.style.color = "black"
+            // butt2.style.background = "white"
+            // butt2.style.color = "black"
+        }
+        function moonfn() {
+            body.style.background = "black"
+            text.classList.add("texteff")
+            text2.classList.add("appleeff")
+            text2.style.color = "white"
+            text.style.color = "white"
+            icon.style.opacity = "0"
+            icon2.style.display = "block"
+            // icon[1].style.opacity = "1"
+            for(i = 0; i < butt.length; i++){
+                butt[i].style.background = "white"
+                butt[i].style.color = "black"
+            }
+        }
+        function offfn(){
+            // body.classList.toggle()
+            body.style.background = "white"
+            text.classList.remove("texteff")
+            text2.classList.remove("appleeff")
+            text2.style.color = "black"
+            text.style.color = "black"
+            for(i = 0; i < butt.length; i++){
+                butt[i].style.background = "blue"
+                butt[i].style.color = "white"
+            }
+        }
+        function sunfn(){
+            body.style.background = "white"
+            text.classList.remove("texteff")
+            text2.classList.remove("appleeff")
+            text2.style.color = "black"
+            text.style.color = "black"
+            icon2.style.display = "none"
+            icon.style.opacity = "1"
+            for(i = 0; i < butt.length; i++){
+                butt[i].style.background = "blue"
+                butt[i].style.color = "white"
+            }
+        }
+        
+
+    </script>
+</body>
+</html>
